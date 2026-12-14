@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.uid == 'tCM5zFK1pEhrzDqtYA6QI64rjPo1'; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function validProfile() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['name', 'role']) && d.keys().hasOnly(['name', 'role'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+        && d.role == (isAdmin() ? 'admin' : 'user');
+    }
+    function validSimulation() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['subject', 'day', 'score']) && d.keys().hasOnly(['subject', 'day', 'score'])
+        && d.subject in ['biologia', 'chimica', 'fisica'] && d.day is string
+        && d.day.matches('2026-12-(1[4-9]|2[0-9]|3[01])|2027-01-(0[1-9]|1[01])')
+        && d.score is number && d.score >= -1000000 && d.score <= 1000000;
+    }
+    match /users/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isOwner(uid) && validProfile();
+      allow delete: if false;
+      match /simulations/{id} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow create, update: if isOwner(uid) && validSimulation();
+        allow delete: if isOwner(uid);
+      }
+    }
+  }
+}
