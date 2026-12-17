@@ -4,10 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101524">
+    <meta name="theme-color" content="#081227">
     <title>SpiderStudy | Missione 11 gennaio</title>
     <link rel="icon" href="spider.svg">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -22,72 +22,111 @@
     </a>
 
     <div class="topActions">
-        <button id="theme" class="ghost themeButton" type="button" aria-label="Cambia tema">
+        <button id="theme" class="ghost themeButton"
+            type="button" aria-label="Cambia tema" hidden disabled>
             ☀ Tema
         </button>
-        <button id="logout" class="ghost" hidden>Esci</button>
+
+        <button id="logout" class="ghost" hidden>
+            Esci
+        </button>
     </div>
 </header>
 
 <main>
 
-    <!-- LOGIN E REGISTRAZIONE -->
+    <!-- NUOVA PAGINA DI LOGIN -->
 
-    <section id="login" class="login panel">
-        <div class="eyebrow">ACCESSO RISERVATO • MULTIVERSO</div>
+    <section id="login" class="login auth-layout">
 
-        <h1 id="authTitle">
-            Entra nella<br><em>tua missione.</em>
-        </h1>
+        <!-- GRAFICA SPIDER-MAN -->
 
-        <p>Ogni simulazione è un passo verso il tuo obiettivo.</p>
+        <div class="auth-visual" aria-hidden="true">
 
-        <form id="loginForm">
+            <div class="city city-back"></div>
+            <div class="city city-front"></div>
+            <div class="web-pattern"></div>
 
-            <label id="nameLabel" hidden>
-                Nome
-                <input id="name" maxlength="80"
-                    autocomplete="name"
-                    placeholder="Il tuo nome">
-            </label>
+            <div class="mask-art">
 
-            <label>
-                Email
-                <input type="email" id="email" required
-                    autocomplete="username"
-                    placeholder="nome@email.it">
-            </label>
+                <div class="mask-neck"></div>
 
-            <label>
-                Password
-                <input type="password" id="password" required
-                    autocomplete="current-password"
-                    placeholder="La tua password">
-            </label>
+                <div class="mask-face">
+                    <div class="mask-eye eye-left"></div>
+                    <div class="mask-eye eye-right"></div>
+                </div>
 
-            <p id="registerNotice" hidden>
-                <small>
-                    Il tuo profilo e i risultati saranno visibili
-                    a te e all’amministratore Simone.
-                    Registrandoti accetti questa modalità di condivisione.
-                </small>
-            </p>
+            </div>
 
-            <button class="primary" id="loginBtn" disabled>
-                Accedi alla missione
+            <div class="comic-title">
+                <span>SPIDER</span>
+                <strong>STUDY</strong>
+            </div>
+
+        </div>
+
+        <!-- MODULO DI ACCESSO -->
+
+        <div class="auth-card">
+
+            <div class="eyebrow">ACCESSO RISERVATO</div>
+
+            <h1 id="authTitle">
+                Entra nella<br><em>tua missione.</em>
+            </h1>
+
+            <p>Ogni simulazione è un passo verso il tuo obiettivo.</p>
+
+            <form id="loginForm">
+
+                <label id="nameLabel" hidden>
+                    Nome
+                    <input id="name" maxlength="80"
+                        autocomplete="name"
+                        placeholder="Il tuo nome">
+                </label>
+
+                <label>
+                    Email
+                    <input type="email" id="email" required
+                        autocomplete="username"
+                        placeholder="nome@email.it">
+                </label>
+
+                <label>
+                    Password
+                    <input type="password" id="password" required
+                        autocomplete="current-password"
+                        placeholder="La tua password">
+                </label>
+
+                <p id="registerNotice" hidden>
+                    <small>
+                        Il tuo profilo e i risultati saranno visibili
+                        a te e all’amministratore Simone.
+                        Registrandoti accetti questa modalità di condivisione.
+                    </small>
+                </p>
+
+                <button class="primary" id="loginBtn" disabled>
+                    Accedi alla missione
+                </button>
+
+            </form>
+
+            <p id="loginMsg" class="message" role="status"></p>
+
+            <button id="toggleRegister"
+                class="ghost" type="button" disabled>
+                Crea account
             </button>
 
-        </form>
+            <button id="recover"
+                class="textButton" type="button" disabled>
+                Password dimenticata?
+            </button>
 
-        <p id="loginMsg" class="message" role="status"></p>
-
-        <button id="toggleRegister" class="ghost" type="button" disabled>
-            Crea account
-        </button>
-
-        <button id="recover" class="textButton" type="button" disabled>
-            Password dimenticata?
-        </button>
+        </div>
 
     </section>
 
@@ -131,7 +170,7 @@
             Le modifiche si perdono ricaricando.
         </div>
 
-        <!-- DASHBOARD -->
+        <!-- DASHBOARD PRINCIPALE -->
 
         <div class="hero">
 
@@ -200,83 +239,98 @@
 
         <div class="stats" id="stats"></div>
 
-        <!-- CALENDARIO -->
+        <!-- CALENDARIO E DIARIO RESPONSIVE -->
 
-        <section class="panel calendarPanel">
+        <div class="dashboard-grid">
 
-            <div class="sectionhead">
-                <h2>Calendario</h2>
+            <!-- CALENDARIO -->
 
-                <button id="todayBtn" class="ghost compact" type="button">
-                    Oggi
-                </button>
+            <section class="panel calendarPanel">
+
+                <div class="sectionhead">
+
+                    <h2>Calendario</h2>
+
+                    <button id="todayBtn"
+                        class="ghost compact" type="button">
+                        Oggi
+                    </button>
+
+                </div>
+
+                <div id="calendar" class="calendar"
+                    aria-label="Calendario delle simulazioni">
+                </div>
+
+                <div class="calendarLegend">
+                    <span><i></i> Nessuna</span>
+                    <span><i class="partial"></i> 1–9</span>
+                    <span><i class="done"></i> 10+</span>
+                </div>
+
+            </section>
+
+            <!-- DIARIO GIORNALIERO -->
+
+            <div class="diary-column">
+
+                <div class="sectionhead">
+                    <h2>Diario di missione</h2>
+                    <span id="sync" role="status">—</span>
+                </div>
+
+                <p id="readMsg" class="message" role="status"></p>
+
+                <section class="panel diary">
+
+                    <div class="datebar">
+
+                        <button id="prev" class="ghost"
+                            aria-label="Giorno precedente">
+                            ‹
+                        </button>
+
+                        <input id="day" type="date"
+                            min="2026-12-14"
+                            max="2027-01-11"
+                            aria-label="Data simulazioni">
+
+                        <button id="next" class="ghost"
+                            aria-label="Giorno successivo">
+                            ›
+                        </button>
+
+                    </div>
+
+                    <div class="dayline">
+                        <strong id="dayLabel"></strong>
+                        <span id="dayCount"></span>
+                    </div>
+
+                    <!-- OBIETTIVO GIORNALIERO -->
+
+                    <div class="dayGoal">
+
+                        <div class="goalLine">
+                            <strong id="goalCount">0/10</strong>
+                            <small id="goalHint">
+                                Obiettivo del giorno
+                            </small>
+                        </div>
+
+                        <div class="progress">
+                            <div id="goalBar"></div>
+                        </div>
+
+                    </div>
+
+                    <div id="daily"></div>
+
+                </section>
+
             </div>
 
-            <div id="calendar" class="calendar"
-                aria-label="Calendario delle simulazioni">
-            </div>
-
-            <div class="calendarLegend">
-                <span><i></i> Nessuna</span>
-                <span><i class="partial"></i> 1–9</span>
-                <span><i class="done"></i> 10+</span>
-            </div>
-
-        </section>
-
-        <!-- DIARIO GIORNALIERO -->
-
-        <div class="sectionhead">
-            <h2>Diario di missione</h2>
-            <span id="sync" role="status">—</span>
         </div>
-
-        <p id="readMsg" class="message" role="status"></p>
-
-        <section class="panel diary">
-
-            <div class="datebar">
-
-                <button id="prev" class="ghost"
-                    aria-label="Giorno precedente">
-                    ‹
-                </button>
-
-                <input id="day" type="date"
-                    min="2026-12-14"
-                    max="2027-01-11"
-                    aria-label="Data simulazioni">
-
-                <button id="next" class="ghost"
-                    aria-label="Giorno successivo">
-                    ›
-                </button>
-
-            </div>
-
-            <div class="dayline">
-                <strong id="dayLabel"></strong>
-                <span id="dayCount"></span>
-            </div>
-
-            <!-- OBIETTIVO GIORNALIERO -->
-
-            <div class="dayGoal">
-
-                <div class="goalLine">
-                    <strong id="goalCount">0/10</strong>
-                    <small id="goalHint">Obiettivo del giorno</small>
-                </div>
-
-                <div class="progress">
-                    <div id="goalBar"></div>
-                </div>
-
-            </div>
-
-            <div id="daily"></div>
-
-        </section>
 
         <!-- INSERIMENTO SIMULAZIONI -->
 
@@ -329,42 +383,46 @@
 
         </section>
 
-        <!-- GRAFICI -->
+        <!-- GRAFICI E RECORD RESPONSIVE -->
 
-        <section class="panel" id="insights">
+        <div class="insight-grid">
 
-            <div class="sectionhead">
-                <h2>La tua evoluzione</h2>
-                <span>MEDIE GIORNALIERE</span>
-            </div>
+            <section class="panel" id="insights">
 
-            <div id="chart" class="chart"></div>
+                <div class="sectionhead">
+                    <h2>La tua evoluzione</h2>
+                    <span>MEDIE GIORNALIERE</span>
+                </div>
 
-            <div class="legend">
-                <span class="bio">● Biologia</span>
-                <span class="chem">● Chimica</span>
-                <span class="phys">● Fisica</span>
-            </div>
+                <div id="chart" class="chart"></div>
 
-            <small>
-                Ogni punto rappresenta la media
-                delle prove di quel giorno.
-            </small>
+                <div class="legend">
+                    <span class="bio">● Biologia</span>
+                    <span class="chem">● Chimica</span>
+                    <span class="phys">● Fisica</span>
+                </div>
 
-        </section>
+                <small>
+                    Ogni punto rappresenta la media
+                    delle prove di quel giorno.
+                </small>
 
-        <!-- RECORD PERSONALI -->
+            </section>
 
-        <section class="panel">
+            <!-- RECORD PERSONALI -->
 
-            <div class="sectionhead">
-                <h2>Record personali</h2>
-                <span>RISULTATI MIGLIORI</span>
-            </div>
+            <section class="panel">
 
-            <div id="records" class="records"></div>
+                <div class="sectionhead">
+                    <h2>Record personali</h2>
+                    <span>RISULTATI MIGLIORI</span>
+                </div>
 
-        </section>
+                <div id="records" class="records"></div>
+
+            </section>
+
+        </div>
 
         <!-- STORICO -->
 
@@ -372,7 +430,9 @@
 
             <div class="sectionhead">
                 <h2>Storico</h2>
-                <button id="export" class="ghost">CSV ↓</button>
+                <button id="export" class="ghost">
+                    CSV ↓
+                </button>
             </div>
 
             <div id="history"></div>
