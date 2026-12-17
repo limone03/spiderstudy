@@ -1,15 +1,405 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101524"><title>Spider Study | Missione 11 gennaio</title><link rel="icon" href="spider.svg"><link rel="stylesheet" href="style.css"></head><body>
-<header class="top"><a class="brand" href="./"><img src="spider.svg" alt=""><span>SPIDER<span class="red">STUDY</span><small>WITH GREAT STUDY COMES GREAT POWER</small></span></a><button id="logout" class="ghost" hidden>Esci</button></header>
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101524">
+    <title>SpiderStudy | Missione 11 gennaio</title>
+    <link rel="icon" href="spider.svg">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+<header class="top">
+    <a class="brand" href="./">
+        <img src="spider.svg" alt="">
+        <span>
+            SPIDER<span class="red">STUDY</span>
+            <small>WITH GREAT STUDY COMES GREAT POWER</small>
+        </span>
+    </a>
+
+    <div class="topActions">
+        <button id="theme" class="ghost themeButton" type="button" aria-label="Cambia tema">
+            ☀ Tema
+        </button>
+        <button id="logout" class="ghost" hidden>Esci</button>
+    </div>
+</header>
+
 <main>
-<section id="login" class="login panel"><div class="eyebrow">ACCESSO RISERVATO • MULTIVERSO</div><h1 id="authTitle">Entra nella<br><em>tua missione.</em></h1><p>Ogni simulazione è un passo verso il tuo obiettivo.</p><form id="loginForm"><label id="nameLabel" hidden>Nome<input id="name" maxlength="80" autocomplete="name" placeholder="Il tuo nome"></label><label>Email<input type="email" id="email" required autocomplete="username" placeholder="nome@email.it"></label><label>Password<input type="password" id="password" required autocomplete="current-password" placeholder="La tua password"></label><p id="registerNotice" hidden><small>Il tuo profilo e i risultati saranno visibili a te e all’amministratore Simone. Registrandoti accetti questa modalità di condivisione.</small></p><button class="primary" id="loginBtn" disabled>Accedi alla missione</button></form><p id="loginMsg" class="message" role="status"></p><button id="toggleRegister" class="ghost" type="button" disabled>Crea account</button><button id="recover" class="textButton" type="button" disabled>Password dimenticata?</button></section>
-<section id="completeProfile" class="panel login" hidden><h2>Completa il profilo</h2><form id="profileForm"><label>Nome<input id="profileName" maxlength="80" required autocomplete="name"></label><p><small>I risultati saranno visibili a te e all’amministratore Simone.</small></p><button class="primary" id="profileBtn">Continua</button></form><p id="profileMsg" class="message" role="status"></p></section><section id="app" hidden>
-<div id="demoBanner" class="notice" hidden>MODALITÀ DEMO — Dati di esempio, non sincronizzati. Le modifiche si perdono ricaricando.</div>
-<div class="hero"><div class="eyebrow">01/14-11 gen</div><h1>Ciao, <span id="who">eroe</span><span class="red">.</span></h1><div class="progressLabel"><span>Giorni con simulazioni</span><strong id="progressText">0 / 29</strong></div><div class="progress"><div id="progressBar"></div></div></div>
-<div id="adminPanel" class="panel admin" hidden><label>🕷 Area amministratore<select id="person"></select></label><small>Puoi consultare gli altri utenti senza utilizzare le loro password.</small><p id="adminMsg" class="message" role="status"></p></div>
-<div class="sectionhead"><h2>Le tue medie</h2><span>INTERO PERIODO</span></div><div class="stats" id="stats"></div>
-<div class="sectionhead"><h2>Diario di missione</h2><span id="sync" role="status">—</span></div><p id="readMsg" class="message" role="status"></p>
-<section class="panel diary"><div class="datebar"><button id="prev" class="ghost" aria-label="Giorno precedente">‹</button><input id="day" type="date" min="2026-12-14" max="2027-01-11" aria-label="Data simulazioni"><button id="next" class="ghost" aria-label="Giorno successivo">›</button></div><div class="dayline"><strong id="dayLabel"></strong><span id="dayCount"></span></div><div id="daily"></div></section>
-<section id="entry" class="panel"><div class="eyebrow">NUOVA SIMULAZIONE</div><h2>Rendi ogni prova importante.</h2><form id="addForm"><label>Materia<select id="subject"><option value="biologia">Biologia</option><option value="chimica">Chimica</option><option value="fisica">Fisica</option></select></label><label>Punteggi<textarea id="scores" rows="3" required placeholder="Es. 24; 26,5; 28" inputmode="text"></textarea></label><small>Inserisci uno o più risultati separati da punto e virgola, spazio o nuova riga. Virgola o punto per i decimali.</small><button id="addBtn" class="primary">＋ Salva simulazioni</button></form><p id="entryMsg" class="message" role="status"></p></section>
-<section class="panel"><div class="sectionhead"><h2>La tua evoluzione</h2><span>MEDIE GIORNALIERE</span></div><div id="chart" class="chart"></div><div class="legend"><span class="bio">● Biologia</span><span class="chem">● Chimica</span><span class="phys">● Fisica</span></div><small>Ogni punto rappresenta la media delle prove di quel giorno.</small></section>
-<section class="panel"><div class="sectionhead"><h2>Storico</h2><button id="export" class="ghost">CSV ↓</button></div><div id="history"></div></section>
-</section></main><footer>SPIDER STUDY / PROGETTO PRIVATO FAN-MADE • NON AFFILIATO A MARVEL</footer><script type="module" src="app.js"></script></body></html>
+
+    <!-- LOGIN E REGISTRAZIONE -->
+
+    <section id="login" class="login panel">
+        <div class="eyebrow">ACCESSO RISERVATO • MULTIVERSO</div>
+
+        <h1 id="authTitle">
+            Entra nella<br><em>tua missione.</em>
+        </h1>
+
+        <p>Ogni simulazione è un passo verso il tuo obiettivo.</p>
+
+        <form id="loginForm">
+
+            <label id="nameLabel" hidden>
+                Nome
+                <input id="name" maxlength="80"
+                    autocomplete="name"
+                    placeholder="Il tuo nome">
+            </label>
+
+            <label>
+                Email
+                <input type="email" id="email" required
+                    autocomplete="username"
+                    placeholder="nome@email.it">
+            </label>
+
+            <label>
+                Password
+                <input type="password" id="password" required
+                    autocomplete="current-password"
+                    placeholder="La tua password">
+            </label>
+
+            <p id="registerNotice" hidden>
+                <small>
+                    Il tuo profilo e i risultati saranno visibili
+                    a te e all’amministratore Simone.
+                    Registrandoti accetti questa modalità di condivisione.
+                </small>
+            </p>
+
+            <button class="primary" id="loginBtn" disabled>
+                Accedi alla missione
+            </button>
+
+        </form>
+
+        <p id="loginMsg" class="message" role="status"></p>
+
+        <button id="toggleRegister" class="ghost" type="button" disabled>
+            Crea account
+        </button>
+
+        <button id="recover" class="textButton" type="button" disabled>
+            Password dimenticata?
+        </button>
+
+    </section>
+
+    <!-- COMPLETAMENTO PROFILO -->
+
+    <section id="completeProfile" class="panel login" hidden>
+
+        <h2>Completa il profilo</h2>
+
+        <form id="profileForm">
+
+            <label>
+                Nome
+                <input id="profileName" maxlength="80"
+                    required autocomplete="name">
+            </label>
+
+            <p>
+                <small>
+                    I risultati saranno visibili a te
+                    e all’amministratore Simone.
+                </small>
+            </p>
+
+            <button class="primary" id="profileBtn">
+                Continua
+            </button>
+
+        </form>
+
+        <p id="profileMsg" class="message" role="status"></p>
+
+    </section>
+
+    <!-- APPLICAZIONE -->
+
+    <section id="app" hidden>
+
+        <div id="demoBanner" class="notice" hidden>
+            MODALITÀ DEMO — Dati di esempio, non sincronizzati.
+            Le modifiche si perdono ricaricando.
+        </div>
+
+        <!-- DASHBOARD -->
+
+        <div class="hero">
+
+            <div class="eyebrow">01/14-11 gen</div>
+
+            <h1>
+                Ciao, <span id="who">eroe</span><span class="red">.</span>
+            </h1>
+
+            <p id="quote" class="quote"></p>
+
+            <div class="progressLabel">
+                <span>Giorni con simulazioni</span>
+                <strong id="progressText">0 / 29</strong>
+            </div>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+            <div class="heroMetrics">
+
+                <div>
+                    <strong id="totalCount">—</strong>
+                    <small>Prove totali</small>
+                </div>
+
+                <div>
+                    <strong id="goalDays">—</strong>
+                    <small>Giorni ≥ 10</small>
+                </div>
+
+                <div>
+                    <strong id="countdown">—</strong>
+                    <small>Giorni all’11 gen</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- AREA AMMINISTRATORE -->
+
+        <div id="adminPanel" class="panel admin" hidden>
+
+            <label>
+                🕷 Area amministratore
+                <select id="person"></select>
+            </label>
+
+            <small>
+                Puoi consultare gli altri utenti
+                senza utilizzare le loro password.
+            </small>
+
+            <p id="adminMsg" class="message" role="status"></p>
+
+        </div>
+
+        <!-- MEDIE COMPLESSIVE -->
+
+        <div class="sectionhead">
+            <h2 id="statsTitle">Le tue medie</h2>
+            <span>INTERO PERIODO</span>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <!-- CALENDARIO -->
+
+        <section class="panel calendarPanel">
+
+            <div class="sectionhead">
+                <h2>Calendario</h2>
+
+                <button id="todayBtn" class="ghost compact" type="button">
+                    Oggi
+                </button>
+            </div>
+
+            <div id="calendar" class="calendar"
+                aria-label="Calendario delle simulazioni">
+            </div>
+
+            <div class="calendarLegend">
+                <span><i></i> Nessuna</span>
+                <span><i class="partial"></i> 1–9</span>
+                <span><i class="done"></i> 10+</span>
+            </div>
+
+        </section>
+
+        <!-- DIARIO GIORNALIERO -->
+
+        <div class="sectionhead">
+            <h2>Diario di missione</h2>
+            <span id="sync" role="status">—</span>
+        </div>
+
+        <p id="readMsg" class="message" role="status"></p>
+
+        <section class="panel diary">
+
+            <div class="datebar">
+
+                <button id="prev" class="ghost"
+                    aria-label="Giorno precedente">
+                    ‹
+                </button>
+
+                <input id="day" type="date"
+                    min="2026-12-14"
+                    max="2027-01-11"
+                    aria-label="Data simulazioni">
+
+                <button id="next" class="ghost"
+                    aria-label="Giorno successivo">
+                    ›
+                </button>
+
+            </div>
+
+            <div class="dayline">
+                <strong id="dayLabel"></strong>
+                <span id="dayCount"></span>
+            </div>
+
+            <!-- OBIETTIVO GIORNALIERO -->
+
+            <div class="dayGoal">
+
+                <div class="goalLine">
+                    <strong id="goalCount">0/10</strong>
+                    <small id="goalHint">Obiettivo del giorno</small>
+                </div>
+
+                <div class="progress">
+                    <div id="goalBar"></div>
+                </div>
+
+            </div>
+
+            <div id="daily"></div>
+
+        </section>
+
+        <!-- INSERIMENTO SIMULAZIONI -->
+
+        <section id="entry" class="panel">
+
+            <div class="sectionhead">
+                <h2>Aggiungi simulazioni</h2>
+                <span id="entryDay"></span>
+            </div>
+
+            <form id="addForm">
+
+                <div class="scoreInputs">
+
+                    <label class="bio">
+                        Biologia
+                        <textarea id="score-bio" rows="2"
+                            placeholder="24; 26,5; 28"
+                            inputmode="text"></textarea>
+                    </label>
+
+                    <label class="chem">
+                        Chimica
+                        <textarea id="score-chem" rows="2"
+                            placeholder="21; 25"
+                            inputmode="text"></textarea>
+                    </label>
+
+                    <label class="phys">
+                        Fisica
+                        <textarea id="score-phys" rows="2"
+                            placeholder="18; 22; 24"
+                            inputmode="text"></textarea>
+                    </label>
+
+                </div>
+
+                <small>
+                    Separali con spazi, invii o punto e virgola.
+                    Puoi compilare più materie e salvare tutto insieme.
+                </small>
+
+                <button id="addBtn" class="primary">
+                    ＋ Salva simulazioni
+                </button>
+
+            </form>
+
+            <p id="entryMsg" class="message" role="status"></p>
+
+        </section>
+
+        <!-- GRAFICI -->
+
+        <section class="panel" id="insights">
+
+            <div class="sectionhead">
+                <h2>La tua evoluzione</h2>
+                <span>MEDIE GIORNALIERE</span>
+            </div>
+
+            <div id="chart" class="chart"></div>
+
+            <div class="legend">
+                <span class="bio">● Biologia</span>
+                <span class="chem">● Chimica</span>
+                <span class="phys">● Fisica</span>
+            </div>
+
+            <small>
+                Ogni punto rappresenta la media
+                delle prove di quel giorno.
+            </small>
+
+        </section>
+
+        <!-- RECORD PERSONALI -->
+
+        <section class="panel">
+
+            <div class="sectionhead">
+                <h2>Record personali</h2>
+                <span>RISULTATI MIGLIORI</span>
+            </div>
+
+            <div id="records" class="records"></div>
+
+        </section>
+
+        <!-- STORICO -->
+
+        <section class="panel">
+
+            <div class="sectionhead">
+                <h2>Storico</h2>
+                <button id="export" class="ghost">CSV ↓</button>
+            </div>
+
+            <div id="history"></div>
+
+        </section>
+
+        <!-- NAVIGAZIONE RAPIDA -->
+
+        <nav class="quickNav" aria-label="Navigazione rapida">
+
+            <a href="#app">Riepilogo</a>
+
+            <a href="#entry" id="quickAdd">＋ Inserisci</a>
+
+            <a href="#insights">Statistiche</a>
+
+        </nav>
+
+    </section>
+
+</main>
+
+<footer>
+    SPIDER STUDY / PROGETTO PRIVATO FAN-MADE • NON AFFILIATO A MARVEL
+</footer>
+
+<script type="module" src="app.js?v=2"></script>
+
+</body>
+</html>
